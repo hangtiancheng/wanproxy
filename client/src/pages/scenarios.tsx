@@ -259,8 +259,8 @@ export function Scenarios() {
                       <span
                         className={
                           r.ok
-                            ? "text-success flex items-center gap-1"
-                            : "text-destructive flex items-center gap-1"
+                            ? "flex items-center gap-1 text-success"
+                            : "flex items-center gap-1 text-destructive"
                         }
                       >
                         {r.ok ? (
@@ -286,11 +286,11 @@ export function Scenarios() {
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span className="text-muted-foreground">
                             wire{" "}
-                            <b className="text-chart-1 font-mono">
+                            <b className="font-mono text-chart-1">
                               {formatBytes(r.stats.wireBytes)}
                             </b>{" "}
                             ÷ app{" "}
-                            <b className="text-foreground font-mono">
+                            <b className="font-mono text-foreground">
                               {formatBytes(r.stats.appBytes)}
                             </b>
                           </span>
@@ -341,18 +341,18 @@ export function Scenarios() {
                   <span className="w-40 shrink-0 truncate font-mono">
                     {r.scenario.id}
                   </span>
-                  <div className="bg-muted h-3.5 flex-1 overflow-hidden rounded-full">
+                  <div className="h-3.5 flex-1 overflow-hidden rounded-full bg-muted">
                     <div
-                      className="from-chart-1 to-chart-2 h-full rounded-full bg-linear-to-r transition-all duration-300"
+                      className="h-full rounded-full bg-linear-to-r from-chart-1 to-chart-2 transition-all duration-300"
                       style={{
                         width: `${Math.max(((r.stats?.wireBytes ?? 0) / maxWire) * 100, 1)}%`,
                       }}
                     />
                   </div>
-                  <span className="text-muted-foreground w-24 shrink-0 text-right font-mono tabular-nums">
+                  <span className="w-24 shrink-0 text-right font-mono text-muted-foreground tabular-nums">
                     {formatBytes(r.stats?.wireBytes ?? 0)}
                   </span>
-                  <span className="text-success w-16 shrink-0 text-right font-mono tabular-nums">
+                  <span className="w-16 shrink-0 text-right font-mono text-success tabular-nums">
                     {formatRatio(r.stats?.ratio ?? null)}
                   </span>
                 </div>

@@ -16,7 +16,7 @@ export function PageHeader({
           {title}
         </h1>
         {description && (
-          <p className="text-muted-foreground max-w-3xl text-sm leading-relaxed text-pretty">
+          <p className="max-w-3xl text-sm leading-relaxed text-pretty text-muted-foreground">
             {description}
           </p>
         )}

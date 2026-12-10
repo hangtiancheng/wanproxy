@@ -280,19 +280,19 @@ export function Files() {
                 {transfers.map((t) => (
                   <div
                     key={t.id}
-                    className="bg-muted/30 flex flex-col gap-2 rounded-lg border p-3"
+                    className="flex flex-col gap-2 rounded-lg border bg-muted/30 p-3"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="flex min-w-0 items-center gap-1.5 font-mono">
                         {t.kind === "upload" ? (
-                          <ArrowUp className="text-chart-1 size-3.5 shrink-0" />
+                          <ArrowUp className="size-3.5 shrink-0 text-chart-1" />
                         ) : (
-                          <ArrowDown className="text-chart-3 size-3.5 shrink-0" />
+                          <ArrowDown className="size-3.5 shrink-0 text-chart-3" />
                         )}
                         <span className="truncate">
                           {t.kind === "upload" ? "Upload" : "Download"} {t.name}
                         </span>
-                        <span className="text-muted-foreground shrink-0">
+                        <span className="shrink-0 text-muted-foreground">
                           via :{new URL(t.route).port}
                         </span>
                       </span>
@@ -312,7 +312,7 @@ export function Files() {
                           failed
                         </Badge>
                       ) : (
-                        <span className="text-muted-foreground flex shrink-0 items-center gap-1.5 tabular-nums">
+                        <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground tabular-nums">
                           <Spinner className="size-3.5" />
                           {(t.progress * 100).toFixed(0)}%
                         </span>
@@ -320,7 +320,7 @@ export function Files() {
                     </div>
                     <Progress value={t.progress * 100} />
                     {t.error && (
-                      <p className="text-destructive font-mono text-[11px]">
+                      <p className="font-mono text-[11px] text-destructive">
                         {t.error}
                       </p>
                     )}
@@ -450,25 +450,25 @@ export function Files() {
                     <TableCell className="font-mono text-xs font-medium">
                       {f.name}
                     </TableCell>
-                    <TableCell className="text-muted-foreground font-mono text-xs tabular-nums">
+                    <TableCell className="font-mono text-xs text-muted-foreground tabular-nums">
                       {formatBytes(f.size)}
                     </TableCell>
                     <TableCell>
                       {f.pattern ? (
                         <Badge variant="info">{f.pattern}</Badge>
                       ) : (
-                        <span className="text-muted-foreground text-xs">
+                        <span className="text-xs text-muted-foreground">
                           uploaded
                         </span>
                       )}
                     </TableCell>
                     <TableCell
-                      className="text-muted-foreground font-mono text-xs"
+                      className="font-mono text-xs text-muted-foreground"
                       title={f.sha256}
                     >
                       {shortSha(f.sha256)}
                     </TableCell>
-                    <TableCell className="text-muted-foreground text-xs tabular-nums">
+                    <TableCell className="text-xs text-muted-foreground tabular-nums">
                       {f.createdAt.slice(5, 19).replace("T", " ")}
                     </TableCell>
                     <TableCell className="text-right">

@@ -159,7 +159,7 @@ const chartColor = (i: number) => CHART_COLORS[i % CHART_COLORS.length];
 const bytesTooltipFormatter = (value: unknown, name: unknown) => (
   <div className="flex w-full flex-1 items-center justify-between gap-3 leading-none">
     <span className="text-muted-foreground">{String(name)}</span>
-    <span className="text-foreground font-mono font-medium tabular-nums">
+    <span className="font-mono font-medium text-foreground tabular-nums">
       {formatBytes(Number(value))}
     </span>
   </div>
@@ -168,7 +168,7 @@ const bytesTooltipFormatter = (value: unknown, name: unknown) => (
 const percentTooltipFormatter = (value: unknown, name: unknown) => (
   <div className="flex w-full flex-1 items-center justify-between gap-3 leading-none">
     <span className="text-muted-foreground">{String(name)}</span>
-    <span className="text-foreground font-mono font-medium tabular-nums">
+    <span className="font-mono font-medium text-foreground tabular-nums">
       {Number(value).toFixed(1)}%
     </span>
   </div>
@@ -562,7 +562,7 @@ export function Experiment() {
                           ? "-"
                           : `${v.wireReductionPct > 0 ? "-" : "+"}${Math.abs(v.wireReductionPct).toFixed(1)}%`}
                       </span>
-                      <span className="text-muted-foreground text-xs">
+                      <span className="text-xs text-muted-foreground">
                         wire bytes
                       </span>
                       {good && v.wireSavedBytes > 0 && (
@@ -571,7 +571,7 @@ export function Experiment() {
                         </Badge>
                       )}
                     </div>
-                    <div className="text-muted-foreground grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs tabular-nums">
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground tabular-nums">
                       <span>
                         speedup{" "}
                         <b className="text-foreground">
@@ -859,7 +859,7 @@ export function Experiment() {
                           </Badge>
                         )}
                         {report.isolateArms && (
-                          <span className="text-muted-foreground ml-2">
+                          <span className="ml-2 text-muted-foreground">
                             seed={arm.seed}
                           </span>
                         )}
@@ -987,7 +987,7 @@ export function Experiment() {
                 ? "Cold restart (clear disk cache)"
                 : "Restart wanproxy fleet"}
           </Button>
-          <label className="text-muted-foreground flex items-center gap-2 text-xs">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
             <input
               type="checkbox"
               checked={clearCache}

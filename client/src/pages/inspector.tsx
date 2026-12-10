@@ -144,7 +144,7 @@ export function Inspector() {
                   label="Compressed"
                   value={formatBytes(result.inband.compressedSize)}
                 />
-                <div className="text-muted-foreground flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span>Original {formatBytes(result.file.size)}</span>
                   <Badge
                     variant={result.inband.ratio < 0.5 ? "success" : "warning"}
@@ -165,7 +165,7 @@ export function Inspector() {
                   label="Second pass"
                   value={formatBytes(result.dictionary.secondPassSize)}
                 />
-                <div className="text-muted-foreground flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span>
                     First pass {formatBytes(result.dictionary.firstPassSize)}
                   </span>
@@ -275,12 +275,12 @@ export function Inspector() {
                       key={h.hash}
                       className="flex items-center gap-3 font-mono text-xs"
                     >
-                      <span className="text-muted-foreground w-32 shrink-0">
+                      <span className="w-32 shrink-0 text-muted-foreground">
                         0x{h.hash.slice(0, 12)}…
                       </span>
-                      <div className="bg-muted h-2.5 flex-1 overflow-hidden rounded-full">
+                      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                         <div
-                          className="bg-chart-3/80 h-full rounded-full transition-all duration-300"
+                          className="h-full rounded-full bg-chart-3/80 transition-all duration-300"
                           style={{ width: `${(h.count / max) * 100}%` }}
                         />
                       </div>
@@ -291,7 +291,7 @@ export function Inspector() {
                   );
                 })}
                 {result.frames.topHashes.length === 0 && (
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     No reference frames.
                   </p>
                 )}
@@ -307,7 +307,7 @@ export function Inspector() {
 function Big({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
+      <span className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
         {label}
       </span>
       <span className="font-mono text-2xl font-bold tabular-nums">{value}</span>
@@ -325,10 +325,10 @@ function Legend({
   n: number;
 }) {
   return (
-    <span className="text-muted-foreground flex items-center gap-1.5">
+    <span className="flex items-center gap-1.5 text-muted-foreground">
       <span className={cn("size-2.5 shrink-0 rounded-sm", color)} />
       <span className="truncate">{label}</span>{" "}
-      <b className="text-foreground ml-auto tabular-nums">{n}</b>
+      <b className="ml-auto text-foreground tabular-nums">{n}</b>
     </span>
   );
 }

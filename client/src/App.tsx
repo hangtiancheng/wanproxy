@@ -63,12 +63,12 @@ export default function App() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" render={<NavLink to="/" />}>
-                <div className="bg-primary text-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Zap />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">WANProxy</span>
-                  <span className="text-muted-foreground truncate text-xs">
+                  <span className="truncate text-xs text-muted-foreground">
                     WAN optimization demo
                   </span>
                 </div>
@@ -98,12 +98,12 @@ export default function App() {
           </SidebarGroup>
           <SidebarGroup className="mt-auto">
             <SidebarGroupContent>
-              <div className="bg-muted/60 flex flex-col gap-2 rounded-lg p-3 text-xs">
+              <div className="flex flex-col gap-2 rounded-lg bg-muted/60 p-3 text-xs">
                 {backend.map((row) => (
                   <div key={row.label} className="flex items-center gap-2">
-                    <row.icon className="text-muted-foreground size-3.5 shrink-0" />
+                    <row.icon className="size-3.5 shrink-0 text-muted-foreground" />
                     <span className="text-muted-foreground">{row.label}</span>
-                    <span className="text-foreground/80 ml-auto truncate font-mono text-[11px]">
+                    <span className="ml-auto truncate font-mono text-[11px] text-foreground/80">
                       {row.value}
                     </span>
                   </div>
@@ -115,13 +115,13 @@ export default function App() {
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
-        <header className="bg-background/80 sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b px-4 backdrop-blur-sm">
+        <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-1 h-4" />
-          <nav className="text-muted-foreground flex items-center gap-1.5 text-sm">
+          <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <span>WANProxy</span>
             <ChevronRight className="size-3.5" />
-            <span className="text-foreground font-medium">
+            <span className="font-medium text-foreground">
               {current?.label ?? "Overview"}
             </span>
           </nav>

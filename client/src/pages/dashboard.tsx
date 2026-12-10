@@ -78,11 +78,11 @@ function StatCard({
   return (
     <Card size="sm">
       <CardContent className="flex items-center gap-3">
-        <div className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <Icon />
         </div>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-muted-foreground text-xs">{label}</span>
+          <span className="text-xs text-muted-foreground">{label}</span>
           {loading ? (
             <Skeleton className="h-6 w-16" />
           ) : (
@@ -199,7 +199,7 @@ export function Dashboard() {
                 <TableBody className="font-mono text-xs">
                   {proxies.map((p) => (
                     <TableRow key={p.name}>
-                      <TableCell className="text-foreground font-medium">
+                      <TableCell className="font-medium text-foreground">
                         {p.name}
                       </TableCell>
                       <TableCell className="text-muted-foreground">
@@ -250,7 +250,7 @@ export function Dashboard() {
                       </span>
                       <span className="flex items-center gap-2">
                         <Badge variant="info">{t!.mode}</Badge>
-                        <span className="text-muted-foreground font-mono tabular-nums">
+                        <span className="font-mono text-muted-foreground tabular-nums">
                           {formatBytes(t!.wire)} / {formatBytes(t!.app)}
                         </span>
                       </span>
@@ -340,23 +340,23 @@ function Topology({ status }: { status: FleetStatus | null }) {
             key={row.entry}
             className="flex min-w-180 items-center gap-2 text-xs"
           >
-            <span className="text-muted-foreground w-24 shrink-0 text-right font-mono">
+            <span className="w-24 shrink-0 text-right font-mono text-muted-foreground">
               {row.entry}
             </span>
             <span className="w-44 shrink-0 font-mono font-medium">
               {row.label}
             </span>
             <Badge variant={row.tone}>{row.codec}</Badge>
-            <ArrowRight className="text-muted-foreground/50 size-3.5 shrink-0" />
+            <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />
             {row.hops.map((hop) => (
               <span key={hop} className="flex items-center gap-2">
-                <span className="bg-muted text-muted-foreground rounded-md px-2 py-1 font-mono">
+                <span className="rounded-md bg-muted px-2 py-1 font-mono text-muted-foreground">
                   {hop}
                 </span>
-                <ArrowRight className="text-muted-foreground/50 size-3.5 shrink-0" />
+                <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />
               </span>
             ))}
-            <span className="text-muted-foreground ml-auto font-mono tabular-nums">
+            <span className="ml-auto font-mono text-muted-foreground tabular-nums">
               {conns} conn
             </span>
           </div>
