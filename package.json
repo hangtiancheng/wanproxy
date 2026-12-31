@@ -1,0 +1,80 @@
+{
+  "name": "wanproxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Go WAN optimization proxy, benchmark server and React dashboard",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hangtiancheng/wanproxy.git"
+  },
+  "homepage": "https://github.com/hangtiancheng/wanproxy#readme",
+  "bugs": {
+    "url": "https://github.com/hangtiancheng/wanproxy/issues"
+  },
+  "keywords": [
+    "wanproxy",
+    "xcodec",
+    "proxy",
+    "benchmark",
+    "go",
+    "socks",
+    "ssh",
+    "udp"
+  ],
+  "scripts": {
+    "help": "go run ./server/cmd/stack help",
+    "dev": "go run ./server/cmd/stack dev",
+    "start": "go run ./server/cmd/stack start",
+    "stop": "go run ./server/cmd/stack stop",
+    "restart": "go run ./server/cmd/stack restart",
+    "status": "go run ./server/cmd/stack status",
+    "logs": "go run ./server/cmd/stack logs",
+    "open": "go run ./server/cmd/stack open",
+    "server": "go run ./server/cmd/stack server",
+    "client": "go run ./server/cmd/stack client",
+    "build": "go run ./server/cmd/stack build",
+    "build-go": "go run ./server/cmd/stack build-go",
+    "build-client": "go run ./server/cmd/stack build-client",
+    "test": "go run ./server/cmd/stack test",
+    "test-go": "go run ./server/cmd/stack test-go",
+    "test-client": "go run ./server/cmd/stack test-client",
+    "clean": "go run ./server/cmd/stack clean",
+    "setup": "go run ./server/cmd/stack install",
+    "lint": "go vet ./server/... ./wanproxy/... && pnpm --dir client lint",
+    "race": "go test -race ./server/... ./wanproxy/...",
+    "format": "gofmt -w server wanproxy && pnpm --dir client format",
+    "schema": "pnpm typecheck:schema && node --test wanproxy/config/schema_test.ts",
+    "typecheck:schema": "tsc --noEmit --strict --module nodenext --types node wanproxy/config/schema_test.ts",
+    "vet": "go vet ./server/... ./wanproxy/...",
+    "typecheck": "pnpm typecheck:schema && pnpm --dir client typecheck",
+    "preview": "pnpm --dir client preview",
+    "test:unit": "pnpm --dir client test:unit",
+    "e2e": "go test -count=1 -v ./wanproxy/e2e",
+    "format:check": "go run ./server/cmd/stack format-check",
+    "check": "pnpm test && pnpm schema && pnpm race && pnpm format:check",
+    "up": "pnpm start",
+    "down": "pnpm stop",
+    "ps": "pnpm status",
+    "backend": "pnpm server",
+    "frontend": "pnpm client",
+    "build:go": "pnpm build-go",
+    "build:client": "pnpm build-client",
+    "test:go": "pnpm test-go",
+    "test:client": "pnpm test-client",
+    "test:e2e": "pnpm e2e",
+    "test:race": "pnpm race",
+    "fmt": "pnpm format",
+    "verify": "pnpm check"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "ajv": "8.20.0",
+    "typescript": "6.0.3"
+  }
+}
